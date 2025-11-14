@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stylish E-Commerce Portal</title>
+<link rel="stylesheet" href="s.css">
+</head>
+<body>
+
+<header>
+  <h1> Trendy NN</h1>
+</header>
+
+<nav>
+  <a href="#" class="active" onclick="showSection('home', this)">Home</a>
+  <a href="#" onclick="showSection('products', this)">Products</a>
+  <a href="#" onclick="showSection('wishlist', this)">Wishlist</a>
+  <a href="#" onclick="showSection('cart', this)">Cart</a>
+  <a href="#" onclick="showSection('login', this)">Login</a>
+  <a href="#" onclick="showSection('contact', this)">Contact</a>
+  <a href="#" onclick="showSection('about', this)">About</a>
+</nav>
+
+<section id="home" style="display:block; text-align:center;">
+  <h2>Welcome to <span style="color:#0078d7;">Trendy NN</span> 🛍️</h2>
+  <p style="max-width:700px; margin:auto; font-size:18px; line-height:1.6;">
+    Discover a world of innovation and style! At <strong>Trendy NN</strong>, 
+    we bring you the latest tech gadgets, fashion trends, and lifestyle products — all in one place.  
+    Enjoy secure shopping, fast delivery, and exclusive offers designed just for you.
+  </p>
+
+  <div style="margin-top:30px;">
+    <button 
+      style="background:pink; color:white; border:none; padding:12px 25px; 
+             border-radius:8px; font-size:16px; cursor:pointer; transition:0.3s;"
+      onmouseover="this.style.background='pink';" 
+      onmouseout="this.style.background='pink';"
+      onclick="showSection('products', document.querySelector('nav a:nth-child(2)'))">
+      🛒 Start Shopping
+    </button><br><br>
+
+    <button 
+      style="background:pink; color:white; border:none; padding:12px 25px; 
+             border-radius:8px; font-size:16px; cursor:pointer; transition:0.3s;"
+      onmouseover="this.style.background='pink'; this.style.color='white';"
+      onmouseout="this.style.background='white'; this.style.color='pink';"
+      onclick="showSection('about', document.querySelector('nav a:nth-child(7)'))">
+      ℹ️ Learn More
+    </button>
+  </div>
+
+  <div style="margin-top:50px;">
+    <h3 style="color:blue;"> Trending Categories</h3>
+    <div style="display:flex; justify-content:center; flex-wrap:wrap; gap:15px; margin-top:20px;">
+      <div style="background:sandal; padding:15px; border-radius:10px; width:150px; 
+                  box-shadow:0 3px 6px rgba(0,0,0,0.2); transition:0.3s; cursor:pointer;"
+           onmouseover="this.style.transform='scale(1.05)';"
+           onmouseout="this.style.transform='scale(1)';"
+           onclick="showSection('products', document.querySelector('nav a:nth-child(2)'))">
+        <img src="C:\Users\rosha\Downloads\electronic.avif" style="width:100%; border-radius:10px;">
+        <p><strong>Electronics</strong></p>
+      </div>
+
+      <div style="background:sandal; padding:15px; border-radius:10px; width:150px; 
+                  box-shadow:0 3px 6px rgba(0,0,0,0.2); transition:0.3s; cursor:pointer;"
+           onmouseover="this.style.transform='scale(1.05)';"
+           onmouseout="this.style.transform='scale(1)';"
+           onclick="showSection('products', document.querySelector('nav a:nth-child(2)'))">
+        <img src="C:\Users\rosha\Downloads\fashion.jpg" style="width:100%; border-radius:10px;">
+        <p><strong>Fashion</strong></p>
+      </div>
+
+      <div style="background:sandal; padding:15px; border-radius:10px; width:150px; 
+                  box-shadow:0 3px 6px rgba(0,0,0,0.2); transition:0.3s; cursor:pointer;"
+           onmouseover="this.style.transform='scale(1.05)';"
+           onmouseout="this.style.transform='scale(1)';"
+           onclick="showSection('products', document.querySelector('nav a:nth-child(2)'))">
+        <img src="C:\Users\rosha\Downloads\Accessories.avif" style="width:100%; border-radius:10px;">
+        <p><strong>Accessories</strong></p>
+      </div>
+
+      <div style="background:sandal; padding:15px; border-radius:10px; width:150px; 
+                  box-shadow:0 3px 6px rgba(0,0,0,0.2); transition:0.3s; cursor:pointer;"
+           onmouseover="this.style.transform='scale(1.05)';"
+           onmouseout="this.style.transform='scale(1)';"
+           onclick="showSection('products', document.querySelector('nav a:nth-child(2)'))">
+        <img src="C:\Users\rosha\Downloads\home appliance.webp" style="width:100%; border-radius:10px;">
+        <p><strong>Home Appliances</strong></p>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top:60px;">
+    <h3 style="color:pink;">🎁 Why Shop With Us?</h3>
+    <ul style="list-style:none; padding:0; font-size:17px;">
+      <li>✅ 100% Genuine Products</li>
+      <li>🚚 Fast & Reliable Delivery</li>
+      <li>💰 Best Prices & Discounts</li>
+      <li>💬 24/7 Customer Support</li>
+    </ul>
+  </div>
+</section>
+
+<section id="products">
+  <h2>Our Featured Products</h2>
+  <div class="products-grid" id="productList"></div>
+</section>
+
+<section id="wishlist">
+  <h2>My Wishlist ❤️</h2>
+  <div class="list-box" id="wishlistItems">No items in your wishlist.</div>
+</section>
+
+<section id="cart">
+  <h2>My Cart 🛒</h2>
+  <div class="list-box" id="cartItems">Your cart is empty.</div>
+</section>
+
+<section id="login">
+  <h2>User Registration</h2>
+  <form onsubmit="return validateUser()">
+    <input type="text" id="username" placeholder="Enter Username" required>
+    <input type="email" id="email" placeholder="Enter Email" required>
+    <input type="password" id="password" placeholder="Enter Password" required>
+    <button type="submit">Register</button>
+  </form>
+</section>
+
+<section id="contact">
+ <h2>Contact Us</h2>
+<p>If you have any questions, feedback, or issues, we’re here to help!</p>
+<ul>
+  <li><strong>Email:</strong> support@trendyecommerce.com</li>
+  <li><strong>Phone:</strong> +91 98765 43210</li>
+  <li><strong>Address:</strong> Trendy E-Commerce Pvt. Ltd., Tech Park Road, Chennai, India</li>
+</ul>
+<p>
+You can also reach us through our <a href="#">Customer Care</a> section for quick assistance or product-related queries.  
+Our support team is available 24/7 to ensure your shopping experience is smooth and hassle-free.
+</p>
+</section>
+
+<section id="about">
+  <h2>About Us</h2>
+<p>
+Welcome to <strong>Trendy E-Commerce</strong> — your one-stop online shopping destination for the latest tech gadgets, electronics, and accessories.  
+We are passionate about providing quality products at affordable prices, with a focus on convenience, trust, and customer satisfaction.
+</p>
+<p>
+Our mission is to make online shopping easy, enjoyable, and secure for everyone.  
+We continuously update our product catalog to keep up with new trends and technologies so that our customers always find what they love.
+</p>
+<p>
+Founded in 2025, our team aims to deliver a seamless digital shopping experience through innovative design, reliable service, and global reach.
+</p>
+</section>
+
+<script>
+    function showSection(id, element) {
+    document.querySelectorAll("section").forEach(sec => sec.style.display = "none");
+    document.getElementById(id).style.display = "block";
+
+    document.querySelectorAll("nav a").forEach(a => a.classList.remove("active"));
+    element.classList.add("active");
+  }
+
+  const products = [
+  {name: "HP Victus", price: 91000, img: "C:/Users/rosha/Downloads/laptop.jpg"},
+  {name: "Samsung Galaxy", price: 150000, img: "C:/Users/rosha/Downloads/phone.jpeg"},
+  {name: "Apple Watch", price: 3500, img: "C:/Users/rosha/Downloads/watch.webp"},
+  {name: "Bluetooth Speaker", price: 1800, img: "C:/Users/rosha/Downloads/bluetooth.jpg"},
+  {name: "Headphones", price: 2200, img:"C:/Users/rosha/Downloads/Head phones.jpg"},
+  {name: "Camera", price: 30000, img:"C:/Users/rosha/Downloads/camera.webp"},
+  {name: "Samsung Galaxy Tab S10 Ultra", price: 105000, img: "C:/Users/rosha/Downloads/tablet.jpg"},
+   {name: "Urban Autumn Elegance Dress", price: 1599, img: "C:/Users/rosha/Downloads/dress 2.jpeg"},
+  {name: "LG 5 Star (1.5) Split AC,6-in-1 Cooling", price: 35000, img:"C:/Users/rosha/Downloads/ac1.webp"},
+  {name: "IBELL(32 inches) Smart LED TV", price: 45999, img: "C:/Users/rosha/Downloads/tv.jpg"}
+];
+
+  let wishlist = [];
+  let cart = [];
+
+  function loadProducts() {
+    const list = document.getElementById("productList");
+    list.innerHTML = "";
+    products.forEach(p => {
+      const div = document.createElement("div");
+      div.className = "product";
+      div.innerHTML = `
+        <img src="${p.img}" alt="${p.name}">
+        <h3>${p.name}</h3>
+        <p>₹${p.price}</p>
+        <button onclick="addToWishlist('${p.name}')">❤️ Wishlist</button>
+        <button onclick="addToCart('${p.name}')">🛒 Add to Cart</button>
+      `;
+      list.appendChild(div);
+    });
+  }
+
+  function addToWishlist(name) {
+    if (!wishlist.includes(name)) {
+      wishlist.push(name);
+      updateWishlist();
+      alert(name + " added to Wishlist!");
+    } else alert("Already in Wishlist!");
+  }
+
+  function updateWishlist() {
+    const w = document.getElementById("wishlistItems");
+    w.innerHTML = wishlist.length ? wishlist.join("<br>") : "No items in your wishlist.";
+  }
+
+  function addToCart(name) {
+    cart.push(name);
+    updateCart();
+    alert(name + " added to Cart!");
+  }
+
+  function updateCart() {
+    const c = document.getElementById("cartItems");
+    c.innerHTML = cart.length ? cart.join("<br>") : "Your cart is empty.";
+  }
+
+  function validateUser() {
+    const user = document.getElementById("username").value;
+    const pass = document.getElementById("password").value;
+
+    if (user.length < 3) {
+      alert("Username must be at least 3 characters.");
+      return false;
+    }
+    if (pass.length < 6) {
+      alert("Password must be at least 6 characters.");
+      return false;
+    }
+    alert("Welcome, " + user + "! Registration successful.");
+    showSection('products', document.querySelector('nav a:nth-child(2)'));
+    return false;
+  }
+
+   loadProducts();
+</script>
+
+</body>
+</html>
